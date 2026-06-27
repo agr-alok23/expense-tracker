@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Spendly</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="total_balance">Total Balance</string>
+    <string name="income">Income</string>
+    <string name="expenses">Expenses</string>
+    <string name="recent_transactions">Recent Transactions</string>
+    <string name="add_transaction">Add Transaction</string>
+    <string name="edit_transaction">Edit Transaction</string>
+    <string name="description">Description</string>
+    <string name="amount">Amount</string>
+    <string name="category">Category</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="theme_selection">App Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System Default</string>
+
+    <!-- Categories -->
+    <string name="cat_food">Food</string>
+    <string name="cat_travel">Travel</string>
+    <string name="cat_merchant">Merchant</string>
+    <string name="cat_bills">Bills</string>
+    <string name="cat_other">Other</string>
+</resources>

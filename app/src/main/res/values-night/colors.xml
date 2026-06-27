@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary - Royal Blue (Lighter for Dark Mode) -->
+    <color name="primary">#8AB4F8</color>
+    <color name="on_primary">#000000</color>
+    <color name="primary_container">#174EA6</color>
+    <color name="on_primary_container">#D2E3FC</color>
+
+    <!-- UI Colors -->
+    <color name="income">#81C784</color>
+    <color name="expense">#FF8A80</color>
+    <color name="income_light">#1B3321</color>
+    <color name="expense_light">#3C1E1E</color>
+
+    <!-- Surface and Background -->
+    <color name="background">#121212</color>
+    <color name="surface">#1E1E1E</color>
+    <color name="on_surface">#E8EAED</color>
+    <color name="on_surface_variant">#BDC1C6</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="divider">#3C4043</color>
+</resources>
