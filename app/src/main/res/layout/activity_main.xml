@@ -10,7 +10,7 @@
         android:id="@+id/app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/transparent"
+        android:background="@color/background"
         app:elevation="0dp">
 
         <com.google.android.material.appbar.MaterialToolbar
@@ -18,19 +18,20 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:title="Spendly"
-            app:titleCentered="true"
-            app:titleTextAppearance="@style/TextAppearance.Spendly.Title">
+            app:titleTextAppearance="@style/TextAppearance.Spendly.Headline"
+            app:titleCentered="true">
 
             <ImageButton
                 android:id="@+id/btn_settings"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_gravity="end"
-                android:layout_marginEnd="8dp"
-                android:contentDescription="Preferences"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                app:srcCompat="@android:drawable/ic_menu_preferences"
-                app:tint="@color/primary" />
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_category_icon"
+                android:backgroundTint="@color/surface_container"
+                android:src="@android:drawable/ic_menu_manage"
+                android:contentDescription="Settings"
+                app:tint="@color/secondary" />
         </com.google.android.material.appbar.MaterialToolbar>
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -45,131 +46,152 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Premium Balance Card -->
+            <!-- Portfolio Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="32dp"
-                app:cardElevation="6dp"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="10dp"
                 app:strokeWidth="0dp"
-                app:cardBackgroundColor="@color/primary"
-                android:layout_marginBottom="28dp">
+                android:backgroundTint="@color/surface_container_high">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="32dp">
+                    android:padding="28dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Available Balance"
-                        android:textColor="@color/on_primary"
-                        android:textSize="14sp"
-                        android:alpha="0.8"
-                        android:letterSpacing="0.05" />
+                        android:text="TOTAL PORTFOLIO"
+                        android:textColor="@color/secondary"
+                        style="@style/TextAppearance.Spendly.Label" />
 
                     <TextView
                         android:id="@+id/tv_total_balance"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="$0.00"
-                        android:textColor="@color/on_primary"
-                        android:textSize="48sp"
+                        android:text="$42,850.65"
+                        android:textColor="@color/on_surface"
+                        android:textSize="36sp"
                         android:fontFamily="sans-serif-black"
                         android:layout_marginTop="8dp" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center_vertical">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@android:drawable/arrow_up_float"
+                            app:tint="@color/secondary" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="+12.5% this month"
+                            android:textColor="@color/secondary"
+                            android:textSize="12sp"
+                            android:layout_marginStart="4dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="24dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="INCOME"
+                                android:textColor="@color/secondary"
+                                android:textSize="10sp"
+                                android:fontFamily="sans-serif-black" />
+                            <TextView
+                                android:id="@+id/tv_income"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="$0.00"
+                                android:textColor="@color/on_surface"
+                                android:textSize="18sp"
+                                android:fontFamily="sans-serif-medium" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="EXPENSE"
+                                android:textColor="@color/secondary"
+                                android:textSize="10sp"
+                                android:fontFamily="sans-serif-black" />
+                            <TextView
+                                android:id="@+id/tv_expense"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="$0.00"
+                                android:textColor="@color/on_surface"
+                                android:textSize="18sp"
+                                android:fontFamily="sans-serif-medium" />
+                        </LinearLayout>
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="32dp">
-
-                <!-- Income Mini-Card -->
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="10dp"
-                    app:cardCornerRadius="24dp"
-                    app:cardElevation="0dp"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/divider"
-                    app:cardBackgroundColor="@color/white">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="18dp">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Income"
-                            android:textSize="12sp"
-                            android:textColor="@color/on_surface_variant"
-                            android:textStyle="bold" />
-                        <TextView
-                            android:id="@+id/tv_income"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="$0.00"
-                            android:textColor="@color/income"
-                            android:textSize="20sp"
-                            android:textStyle="bold"
-                            android:layout_marginTop="6dp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Spent Mini-Card -->
-                <com.google.android.material.card.MaterialCardView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="10dp"
-                    app:cardCornerRadius="24dp"
-                    app:cardElevation="0dp"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/divider"
-                    app:cardBackgroundColor="@color/white">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="18dp">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Spent"
-                            android:textSize="12sp"
-                            android:textColor="@color/on_surface_variant"
-                            android:textStyle="bold" />
-                        <TextView
-                            android:id="@+id/tv_expense"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="$0.00"
-                            android:textColor="@color/expense"
-                            android:textSize="20sp"
-                            android:textStyle="bold"
-                            android:layout_marginTop="6dp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Recent History"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:textColor="@color/on_surface"
+                android:text="WEEKLY TREND"
+                android:layout_marginTop="32dp"
                 android:layout_marginBottom="16dp"
-                android:letterSpacing="-0.02" />
+                style="@style/TextAppearance.Spendly.Label"
+                android:textColor="@color/on_surface_variant" />
+
+            <!-- Simple Chart Placeholder -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                app:cardCornerRadius="20dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/outline_variant"
+                android:backgroundTint="@color/surface">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="bottom"
+                    android:padding="16dp">
+                    <View android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:layout_margin="4dp" android:background="@color/surface_container_high" />
+                    <View android:layout_width="0dp" android:layout_weight="1" android:layout_height="60dp" android:layout_margin="4dp" android:background="@color/surface_container_high" />
+                    <View android:layout_width="0dp" android:layout_weight="1" android:layout_height="80dp" android:layout_margin="4dp" android:background="@color/surface_container_high" />
+                    <View android:layout_width="0dp" android:layout_weight="1" android:layout_height="100dp" android:layout_margin="4dp" android:background="@color/secondary" />
+                    <View android:layout_width="0dp" android:layout_weight="1" android:layout_height="50dp" android:layout_margin="4dp" android:background="@color/surface_container_high" />
+                    <View android:layout_width="0dp" android:layout_weight="1" android:layout_height="70dp" android:layout_margin="4dp" android:background="@color/surface_container_high" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="RECENT ACTIVITY"
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="16dp"
+                style="@style/TextAppearance.Spendly.Label"
+                android:textColor="@color/on_surface_variant" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_recent_transactions"
@@ -177,11 +199,7 @@
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false" />
 
-            <!-- Spacer for Floating Action Button -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="100dp" />
-
+            <View android:layout_width="match_parent" android:layout_height="100dp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -191,12 +209,10 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="24dp"
-        android:text="New Transaction"
-        android:textAllCaps="false"
+        android:text="Add"
         app:icon="@android:drawable/ic_input_add"
-        app:iconTint="@color/on_primary"
-        android:textColor="@color/on_primary"
-        android:fontFamily="sans-serif-medium"
-        app:backgroundTint="@color/primary" />
+        app:iconTint="@color/on_secondary"
+        android:textColor="@color/on_secondary"
+        app:backgroundTint="@color/secondary" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
